@@ -259,9 +259,19 @@ void UAuraAttributeSet::Debuff(FEffectProperties& Props)
 	Effect->Period = DebuffFrequency;
 	Effect->DurationMagnitude = FScalableFloat(DebuffDuration);
 
+	const FGameplayTag DebuffTag = GameplayTags.DamageTypesToDebuffs[DamageType];
 	FInheritedTagContainer DebuffTagContainer;
-	DebuffTagContainer.AddTag(GameplayTags.DamageTypesToDebuffs[DamageType]);
-	Effect->FindOrAddComponent<UTargetTagsGameplayEffectComponent>().SetAndApplyTargetTagChanges(DebuffTagContainer);
+	DebuffTagContainer.AddTag(DebuffTag);
+
+	if (DebuffTag.MatchesTagExact(GameplayTags.Debuff_Stun))
+	{
+		DebuffTagContainer.AddTag(GameplayTags.Player_Block_CursorTrace);
+		DebuffTagContainer.AddTag(GameplayTags.Player_Block_InputHeld);
+		DebuffTagContainer.AddTag(GameplayTags.Player_Block_InputPressed);
+		DebuffTagContainer.AddTag(GameplayTags.Player_Block_InputReleased);
+	}
+	Effect->FindOrAddComponent<UTargetTagsGameplayEffectComponent>().
+		SetAndApplyTargetTagChanges(DebuffTagContainer);
 
 	Effect->StackingType = EGameplayEffectStackingType::AggregateBySource;
 	Effect->StackLimitCount = 1;
