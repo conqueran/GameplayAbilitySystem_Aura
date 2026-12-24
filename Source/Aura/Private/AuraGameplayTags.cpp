@@ -258,8 +258,8 @@ void FAuraGameplayTags::InitializeNativeGameplayTags()
 		FName("Abilities.Passive.LifeSiphon"),
 		FString("Life Siphon"));
 
-	GameplayTags.Abilities_Passive_ManSiphon = UGameplayTagsManager::Get().AddNativeGameplayTag(
-		FName("Abilities.Passive.ManSiphon"),
+	GameplayTags.Abilities_Passive_ManaSiphon = UGameplayTagsManager::Get().AddNativeGameplayTag(
+		FName("Abilities.Passive.ManaSiphon"),
 		FString("Mana Siphon"));
 
 	GameplayTags.Abilities_Passive_HaloOfProtection = UGameplayTagsManager::Get().AddNativeGameplayTag(
